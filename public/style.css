@@ -22,7 +22,7 @@ a { color: var(--accent); }
 .error { color: var(--danger); }
 .error:empty { display: none; }
 
-button, input, textarea { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button {
   min-height: 2.75rem; padding: .4rem 1rem; border: 1px solid var(--line);
   border-radius: .6rem; background: transparent; cursor: pointer;
@@ -32,7 +32,7 @@ button:disabled { opacity: .55; cursor: default; }
 .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-input, textarea {
+input, select, textarea {
   width: 100%; min-height: 2.75rem; padding: .5rem .75rem;
   border: 1px solid var(--line); border-radius: .6rem; background: var(--bg);
 }
@@ -98,7 +98,7 @@ dialog {
 dialog::backdrop { background: rgb(8 16 13 / .55); }
 #loan-form { display: grid; gap: 1rem; }
 #loan-form label { display: grid; gap: .3rem; font-weight: 600; }
-#loan-form input, #loan-form textarea { font-weight: 400; }
+#loan-form input, #loan-form select, #loan-form textarea { font-weight: 400; }
 #loan-form small { color: var(--muted); font-weight: 400; }
 .photo-picker {
   position: relative; height: 11rem; place-items: center; overflow: hidden; cursor: pointer;

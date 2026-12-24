@@ -70,10 +70,9 @@
         <input name="item" required pattern=".*\S.*" maxlength="120" autocomplete="off">
       </label>
       <label>A quién
-        <input name="borrowerName" required pattern=".*\S.*" maxlength="60" list="names" autocomplete="off">
-        <small>Si es alguien nuevo, se añadirá a la lista.</small>
+        <select name="borrowerName" required></select>
+        <small>¿No está en la lista? Añade su nombre en «¿Quién eres?», desde «Cambiar de persona».</small>
       </label>
-      <datalist id="names"></datalist>
       <label>Desde cuándo
         <input name="lentAt" type="date" required>
       </label>

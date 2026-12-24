@@ -6,6 +6,7 @@ const PHOTO_SIDE = 1400;
 let me = null;       // persona elegida
 let photo = null;    // foto del formulario, como Blob JPEG
 let photoJob = 0;    // descarta fotos que terminan de cargar tarde
+let peopleJob = 0;    // descarta listas de personas que terminan de cargar tarde
 let renderJob = 0;   // descarta pantallas que terminan de cargar tarde
 
 /* Datos */
@@ -320,12 +321,23 @@ $('add').addEventListener('click', async () => {
   $('save').disabled = false;
   setPhoto(null);
   loanForm.elements.lentAt.value = today();
+  const select = loanForm.elements.borrowerName;
+  const placeholder = (text) => select.replaceChildren(el('option', { value: '', textContent: text }));
+  const job = ++peopleJob;
+  placeholder('Cargando…');
+  select.disabled = true;
   dialog.showModal();
   try {
-    const people = await getPeople();
-    $('names').replaceChildren(...people.filter((p) => p.id !== me?.id)
-      .map((p) => el('option', { value: p.name })));
-  } catch { /* sin sugerencias se puede escribir el nombre igualmente */ }
+    const others = (await getPeople()).filter((p) => p.id !== me?.id);
+    if (job !== peopleJob) return;
+    placeholder(others.length ? 'Elige a una persona' : 'Todavía no hay nadie más');
+    select.append(...others.map((p) => el('option', { value: p.name, textContent: p.name })));
+    select.disabled = false;
+  } catch (err) {
+    if (job !== peopleJob) return;
+    placeholder('No se ha podido cargar la lista');
+    loanError.textContent = err.message;
+  }
 });
 $('cancel').addEventListener('click', () => dialog.close());
 
