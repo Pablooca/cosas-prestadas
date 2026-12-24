@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Cosas prestadas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f5c4a'/><path d='M8 13h14l-4-4M24 19H10l4 4' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="login" hidden>
+    <h1>Cosas prestadas</h1>
+    <form id="login-form">
+      <label for="password">Contraseña del grupo</label>
+      <div class="inline">
+        <input id="password" name="password" type="password" required autocomplete="current-password">
+        <button class="primary">Entrar</button>
+      </div>
+      <p class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <main id="who" hidden>
+    <h1>¿Quién eres?</h1>
+    <ul id="people"></ul>
+    <form id="person-form">
+      <label for="person-name">¿No estás en la lista?</label>
+      <div class="inline">
+        <input id="person-name" name="name" required pattern=".*\S.*" maxlength="60" autocomplete="off" placeholder="Tu nombre">
+        <button class="primary">Añadirme</button>
+      </div>
+      <p class="error" role="alert"></p>
+    </form>
+    <button id="logout" class="quiet">Cerrar sesión en este dispositivo</button>
+  </main>
+
+  <main id="home" hidden>
+    <header>
+      <h1 id="me"></h1>
+      <a href="#">Cambiar de persona</a>
+      <button id="add" class="primary">Prestar algo</button>
+    </header>
+    <p id="home-error" class="error" role="alert"></p>
+    <section>
+      <h2>He prestado <span id="lent-count" class="count"></span></h2>
+      <div id="lent"></div>
+    </section>
+    <section>
+      <h2>Me han prestado <span id="borrowed-count" class="count"></span></h2>
+      <div id="borrowed"></div>
+    </section>
+  </main>
+
+  <main id="failure" hidden>
+    <h1>No se ha podido cargar</h1>
+    <p id="failure-text"></p>
+    <p><button id="retry" class="primary">Reintentar</button> <a href="#">Elegir persona</a></p>
+  </main>
+
+  <dialog id="loan-dialog" aria-labelledby="loan-title">
+    <form id="loan-form">
+      <h2 id="loan-title">Prestar algo</h2>
+      <label class="photo-picker">
+        <input id="photo" type="file" accept="image/*">
+        <img id="preview" alt="Foto elegida" hidden>
+        <span id="photo-hint">Añadir foto</span>
+      </label>
+      <label>Qué prestas
+        <input name="item" required pattern=".*\S.*" maxlength="120" autocomplete="off">
+      </label>
+      <label>A quién
+        <input name="borrowerName" required pattern=".*\S.*" maxlength="60" list="names" autocomplete="off">
+        <small>Si es alguien nuevo, se añadirá a la lista.</small>
+      </label>
+      <datalist id="names"></datalist>
+      <label>Desde cuándo
+        <input name="lentAt" type="date" required>
+      </label>
+      <label>Notas (opcional)
+        <textarea name="notes" rows="2" maxlength="500"></textarea>
+      </label>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancel">Cancelar</button>
+        <button class="primary" id="save">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="vendor/supabase-2.121.0.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
