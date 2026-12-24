@@ -17,6 +17,15 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Pages deja cachear 10 minutos: con la versión en la URL no se mezclan
+      # una página nueva y un script antiguo.
+      - name: Poner versión a los ficheros
+        run: |
+          v="${GITHUB_SHA::12}"
+          sed -i "s/\"style\.css\"/\"style.css?v=$v\"/; s/\"app\.js\"/\"app.js?v=$v\"/" public/index.html
+          sed -i "s/'\.\/config\.js'/'.\/config.js?v=$v'/" public/app.js
+          test "$(grep -c "?v=$v" public/index.html)" = 2
+          grep -q "config.js?v=$v" public/app.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
